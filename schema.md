@@ -1,0 +1,13 @@
+CREATE TABLE users(
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL
+);
+CREATE TABLE novels(
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  user_id INT REFERENCES users(id)
+);
+CREATE TABLE tags(
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL
+);

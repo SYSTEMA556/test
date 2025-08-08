@@ -1,0 +1,16 @@
+name: CD
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Railway CLI
+        run: curl -sSL https://railway.app/install.sh | sh
+      - name: Deploy to Railway
+        run: railway up --detach
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
